@@ -198,10 +198,10 @@ export default function Hero() {
               <div className="flex items-center gap-1 flex-nowrap max-[408px]:flex-col max-[408px]:items-center max-[408px]:text-center">
                 <div className="flex items-center gap-2 whitespace-nowrap max-[408px]:whitespace-normal">
                   <span className="text-sm">└</span>
-                  <span>Mechanical Member: </span>
+                  <span>Manufacturing Team: </span>
                 </div>
-                <Link href="/experience/team1325" className="font-medium text-foreground underline decoration-accent/50 hover:text-accent transition-colors whitespace-nowrap max-[408px]:whitespace-normal">
-                  FRC Team 1325
+                <Link href="/experience/team1241" className="font-medium text-foreground underline decoration-accent/50 hover:text-accent transition-colors whitespace-nowrap max-[408px]:whitespace-normal">
+                  FRC Team 1241
                 </Link>
               </div>
 

@@ -23,7 +23,7 @@ export default function ExperienceListItem({
   const hasAwards = Boolean(exp.awards && exp.awards.length > 0);
   const isPresent = exp.endDate === "Present" || !exp.endDate;
 
-  // Extract short name for monospace index eyebrow (e.g. "01 · FRC TEAM 1325")
+  // Extract short name for monospace index eyebrow (e.g. "01 · FRC TEAM 1241: THEORY6")
   const shortName = exp.title.split(" - ")[0].trim().toUpperCase();
   const numberLabel = `0${index + 1}`.slice(-2);
 

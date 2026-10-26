@@ -20,25 +20,21 @@ export type ProjectDataProps = {
 // Experiences data - displayed in the first carousel
 export const experienceData: ProjectDataProps[] = [
   {
-    title: "FRC Team 1325 - Robotics Member",
+    title: "FRC Team 1241: THEORY6 - Robotics Team",
     description:
       "Joining this team to deepen my understanding of robotics, collaborate on innovative projects, and gain real-world experience in engineering and creative problem-solving for the 2025–2026 season, with a focus on working in the mechanical subteam and contributing to the design, construction, and testing of key robot subsystems.",
-    summary: "Mechanical Subteam at FIRST Robotics Competition Team 1325 Inverse Paradox",
+    summary: "Mechanical Subteam at FIRST Robotics Competition Team 1241: THEORY6",
     date: "Sep 2025 - Present",
-    href: "team1325",
+    href: "team1241",
     startDate: "2025-09-01",
     endDate: "Present",
-    website: "https://www.team1325.com/",
-    vcard: "https://team1325.kishansuhi.ca/",
+    website: "https://theory6.ca/",
+    vcard: "https://team1241.kishansuhi.ca/",
     positions: [
-      { title: "Mechanical Subteam", date: "Sep 2025 - Present" },
-      { title: "Business Subteam", date: "Sep 2025 - Present" },
-      { title: "Scouting Subteam - Competition", date: "Nov 2025 - Present" },
+      { title: "Manufacturing Team", date: "Sep 2026 - Present" },
     ],
     awards: [
-      { title: "Finalist - FIRST Provincial Championship - Science Division", date: "Apr 2026" },
-      { title: "Finalist - Humber Polytechnic District Event", date: "Mar 2026" },
-      { title: "FIRST Impact Award Winner - McMaster District Event", date: "Mar 2026" },
+      { title: "Finalist - Mary Ward Competition - Off-Season Event", date: "Sep 2026" },
 
     ],
     tags: [],
@@ -46,7 +42,7 @@ export const experienceData: ProjectDataProps[] = [
   {
     title: "Innovire Logistics Team & Web Developer",
     description:
-      "Over 50 youth were impacted through interactive STEM presentations and hands-on workshops designed to foster interest in science and aviation. Weekly collaboration meetings supported effective teamwork and clear communication. An aviation-based educational workshop was developed, and community events were organized in partnership with multiple organizations to enhance outreach and engagement.",
+      "Over 200 youth were impacted through interactive STEM presentations and hands-on workshops designed to foster interest in science and aviation. Weekly collaboration meetings supported effective teamwork and clear communication. An aviation-based educational workshop was developed, and community events were organized in partnership with multiple organizations to enhance outreach and engagement.",
 
     summary:
       "STEM based Non-Profit Presentation, Workshops, and Website Development",

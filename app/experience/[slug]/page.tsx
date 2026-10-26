@@ -47,7 +47,10 @@ export default function Page(props: {
   }, []);
 
   const experience = experienceData.find(
-    (exp) => exp.href === params.slug || exp.title.toLowerCase().replaceAll(" ", "-") === params.slug
+    (exp) =>
+      exp.href === params.slug ||
+      exp.title.toLowerCase().replaceAll(" ", "-") === params.slug ||
+      ((params.slug === "team1325" || params.slug === "theory6" || params.slug === "theroy6") && exp.href === "team1241")
   );
 
   if (!experience) {
