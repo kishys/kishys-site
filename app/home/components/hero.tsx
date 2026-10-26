@@ -172,7 +172,29 @@ export default function Hero() {
                 </div>
               </div>
             </div>
+
+
             <div className="ml-4 space-y-1 text-muted-foreground">
+
+              <div className="flex items-center gap-1 flex-nowrap max-[464px]:items-start max-[464px]:text-left max-[408px]:flex-col max-[408px]:items-center max-[408px]:text-center">
+                <div className="flex items-center gap-2 whitespace-nowrap max-[408px]:whitespace-normal">
+                  <span className="text-sm">└</span>
+                  <span>Warrant Officer 2nd Class:</span>
+                </div>
+                <Link href="/experience/800squadron" className="font-medium text-foreground underline decoration-accent/50 hover:text-accent transition-colors whitespace-nowrap max-[408px]:whitespace-normal">
+                  RCAirCS
+                </Link>
+              </div>
+              <div className="flex items-center gap-1 flex-nowrap max-[464px]:items-start max-[464px]:text-left max-[408px]:flex-col max-[408px]:items-center max-[408px]:text-center">
+                <div className="flex items-center gap-2 whitespace-nowrap max-[408px]:whitespace-normal">
+                  <span className="text-sm">└</span>
+                  <span>Deputy Executive Director:</span>
+                </div>
+                <Link href="/experience/drinterested" className="font-medium text-foreground underline decoration-accent/50 hover:text-accent transition-colors whitespace-nowrap max-[408px]:whitespace-normal">
+                  Dr. Interested
+                </Link>
+              </div>
+
               <div className="flex items-center gap-1 flex-nowrap max-[408px]:flex-col max-[408px]:items-center max-[408px]:text-center">
                 <div className="flex items-center gap-2 whitespace-nowrap max-[408px]:whitespace-normal">
                   <span className="text-sm">└</span>
@@ -193,15 +215,7 @@ export default function Hero() {
                 </Link>
               </div>
 
-              <div className="flex items-center gap-1 flex-nowrap max-[464px]:items-start max-[464px]:text-left max-[408px]:flex-col max-[408px]:items-center max-[408px]:text-center">
-                <div className="flex items-center gap-2 whitespace-nowrap max-[408px]:whitespace-normal">
-                  <span className="text-sm">└</span>
-                  <span>Deputy Executive Director:</span>
-                </div>
-                <Link href="/experience/drinterested" className="font-medium text-foreground underline decoration-accent/50 hover:text-accent transition-colors whitespace-nowrap max-[408px]:whitespace-normal">
-                  Dr. Interested
-                </Link>
-              </div>
+
 
               <div className="flex items-center gap-1 flex-nowrap max-[464px]:items-start max-[464px]:text-left max-[408px]:flex-col max-[408px]:items-center max-[408px]:text-center">
                 <div className="flex items-center gap-2 whitespace-nowrap max-[408px]:whitespace-normal">
@@ -213,15 +227,7 @@ export default function Hero() {
                 </Link>
               </div>
 
-              <div className="flex items-center gap-1 flex-nowrap max-[464px]:items-start max-[464px]:text-left max-[408px]:flex-col max-[408px]:items-center max-[408px]:text-center">
-                <div className="flex items-center gap-2 whitespace-nowrap max-[408px]:whitespace-normal">
-                  <span className="text-sm">└</span>
-                  <span>Flight Sergeant:</span>
-                </div>
-                <Link href="/experience/800squadron" className="font-medium text-foreground underline decoration-accent/50 hover:text-accent transition-colors whitespace-nowrap max-[408px]:whitespace-normal">
-                  RCAirCS
-                </Link>
-              </div>
+
             </div>
           </div>
 
