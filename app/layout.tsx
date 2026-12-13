@@ -28,7 +28,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`min-h-dvh ${inter.className} ${array.variable}`}>
+      <body
+        className={`min-h-dvh ${inter.className} ${array.variable}`}
+        suppressHydrationWarning
+      >
         <ThemeProvider defaultTheme="dark">
           <GlobalShortcutsProvider>
             <NoiseSVG />

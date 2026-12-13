@@ -187,29 +187,6 @@ export default function Page(props: {
                 <p>{description}</p>
               </div>
 
-              {/* Progression / Positions */}
-              <div className="mt-4">
-                <h4 className="text-sm font-medium">Positions & Progression</h4>
-                <div className="mt-2 text-sm text-muted-foreground">
-                  {((experience as any).positions && (experience as any).positions.length > 0) ? (
-                    <ul className="space-y-3">
-                      {(experience as any).positions.map((pos: any, i: number) => {
-                        const title = typeof pos === "string" ? pos : pos.title;
-                        const posDate = typeof pos === "string" ? date : (pos.date || date);
-                        return (
-                          <li key={i} className="flex items-center justify-between">
-                            <span>{title}</span>
-                            <span className="text-xs text-muted-foreground whitespace-nowrap">{posDate}</span>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  ) : (
-                    <p className="italic">No progression data available — replace with actual positions.</p>
-                  )}
-                </div>
-              </div>
-
               {/* Awards */}
               {(experience as any).awards && (experience as any).awards.length > 0 && (
                 <div className="mt-4">
@@ -226,6 +203,32 @@ export default function Page(props: {
                   </div>
                 </div>
               )}
+
+              {/* Progression / Positions */}
+              <div className="mt-4">
+                <h4 className="text-sm font-medium">Positions & Progression</h4>
+                <div className="mt-2 text-sm text-muted-foreground">
+                  {((experience as any).positions && (experience as any).positions.length > 0) ? (
+                    <ul className="space-y-3">
+                      {(experience as any).positions.map((pos: any, i: number) => {
+                        if (pos === "---" || pos === "") {
+                          return <li key={i} aria-hidden="true" className="h-5" />;
+                        }
+                        const title = typeof pos === "string" ? pos : pos.title;
+                        const posDate = typeof pos === "string" ? date : (pos.date || date);
+                        return (
+                          <li key={i} className="flex items-center justify-between">
+                            <span>{title}</span>
+                            <span className="text-xs text-muted-foreground whitespace-nowrap">{posDate}</span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  ) : (
+                    <p className="italic">No progression data available — replace with actual positions.</p>
+                  )}
+                </div>
+              </div>
 
               {/* Footer - Location & Time centered */}
               <div className="pt-4 border-t border-border/50">

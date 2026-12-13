@@ -198,34 +198,14 @@ export default function Hero() {
               <div className="flex items-center gap-1 flex-nowrap max-[408px]:flex-col max-[408px]:items-center max-[408px]:text-center">
                 <div className="flex items-center gap-2 whitespace-nowrap max-[408px]:whitespace-normal">
                   <span className="text-sm">└</span>
-                  <span>Manufacturing Team: </span>
+                  <span>Manufacturing & Apps Team: </span>
                 </div>
                 <Link href="/experience/team1241" className="font-medium text-foreground underline decoration-accent/50 hover:text-accent transition-colors whitespace-nowrap max-[408px]:whitespace-normal">
                   FRC Team 1241
                 </Link>
               </div>
 
-              <div className="flex items-center gap-1 flex-nowrap max-[464px]:items-start max-[464px]:text-left max-[408px]:flex-col max-[408px]:items-center max-[408px]:text-center">
-                <div className="flex items-center gap-2 whitespace-nowrap max-[408px]:whitespace-normal">
-                  <span className="text-sm">└</span>
-                  <span>Logistics Team + Web Dev:</span>
-                </div>
-                <Link href="/experience/innovire" className="font-medium text-foreground underline decoration-accent/50 hover:text-accent transition-colors whitespace-nowrap max-[408px]:whitespace-normal">
-                  Innovire
-                </Link>
-              </div>
 
-
-
-              <div className="flex items-center gap-1 flex-nowrap max-[464px]:items-start max-[464px]:text-left max-[408px]:flex-col max-[408px]:items-center max-[408px]:text-center">
-                <div className="flex items-center gap-2 whitespace-nowrap max-[408px]:whitespace-normal">
-                  <span className="text-sm">└</span>
-                  <span>Operations, Logistics, and Growth:</span>
-                </div>
-                <Link href="/experience/explore3" className="font-medium text-foreground underline decoration-accent/50 hover:text-accent transition-colors whitespace-nowrap max-[408px]:whitespace-normal">
-                  Explore3
-                </Link>
-              </div>
 
 
             </div>
@@ -259,7 +239,12 @@ export default function Hero() {
               </div>
             </div>
             <div className="ml-4">
+
+
+
+
               <span className="text-xs px-2 py-0.5 bg-accent/20 text-accent rounded border border-accent/30">coming soon</span>
+
             </div>
           </div>
         </div>

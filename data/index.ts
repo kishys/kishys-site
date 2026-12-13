@@ -1,4 +1,4 @@
-export type PositionItem = string | { title: string; date?: string };
+export type PositionItem = string | { title: string; date?: string }; // Use "---" or "" to insert a blank-line spacer between positions
 export type AwardItem = { title: string; date: string };
 
 export type ProjectDataProps = {
@@ -22,19 +22,22 @@ export const experienceData: ProjectDataProps[] = [
   {
     title: "FRC Team 1241: THEORY6 - Robotics Team",
     description:
-      "Joining this team to deepen my understanding of robotics, collaborate on innovative projects, and gain real-world experience in engineering and creative problem-solving for the 2025–2026 season, with a focus on working in the mechanical subteam and contributing to the design, construction, and testing of key robot subsystems.",
+      "Joining this team to deepen my understanding of robotics, collaborate on innovative projects, and gain real-world experience in engineering and creative problem-solving, with a focus on working in the mechanical subteam and contributing to the design, construction, and testing of key robot subsystems.",
     summary: "Mechanical Subteam at FIRST Robotics Competition Team 1241: THEORY6",
-    date: "Sep 2025 - Present",
+    date: "Sep 2026 - Present",
     href: "team1241",
-    startDate: "2025-09-01",
+    startDate: "2026-09-01",
     endDate: "Present",
     website: "https://theory6.ca/",
     vcard: "https://team1241.kishansuhi.ca/",
     positions: [
       { title: "Manufacturing Team", date: "Sep 2026 - Present" },
+      { title: "App Development Team", date: "Oct 2026 - Present" },
     ],
     awards: [
-      { title: "Finalist - Mary Ward Competition - Off-Season Event", date: "Sep 2026" },
+      { title: "Finalist - STEMley Cup Championship - Off-Season Event", date: "Oct 2026" },
+      { title: "Finalist - Robots @ Mary Ward - Off-Season Event", date: "Sep 2026" },
+
 
     ],
     tags: [],
@@ -81,11 +84,11 @@ export const experienceData: ProjectDataProps[] = [
     tags: [],
   },
   {
-    title: "RCAirCS Flight Sergeant",
+    title: "RCAirCS Warrant OFficer",
     description:
       "Supports the instruction and supervision of cadets aged 12–16 by assisting officers and instructors in delivering lessons in areas such as aviation, survival skills, and required Performance Objectives (POs). Plays a key role in organizing flight drills, mentoring junior cadets, maintaining uniform standards and deportment, and promoting confidence and professionalism. Acts as a communication link between section leaders and officers to ensure effective training and leadership development.",
     summary:
-      "Flight Sergeant | Level 2 Non-Commissioned Officer | Operations and Supply Team",
+      "Warrant Officer 2nd Class | 'A' SDWO | ALP NCO | Admin & Ops NCO Team ",
     date: "Nov 2021 - Present",
     href: "800squadron",
     startDate: "2021-11-01",
@@ -93,10 +96,9 @@ export const experienceData: ProjectDataProps[] = [
     website: "https://www.800squadron.com/",
     vcard: "http://800sqn.kishansuhi.ca/",
     positions: [
-      { title: "Flight Sergeant", date: "Oct 2025 - Present" },
-      { title: "Level 2 Non-Commissioned Officer", date: "Oct 2025 - Present" },
-      { title: "Flight Senior - Section Commander", date: "Nov 2024 - Present" },
-      { title: "Operations and Supply", date: "Nov 2024 - Present" },
+      { title: "'A' Squadron Deputy Warrant Officer", date: "Oct 2026 - Present" },
+      { title: "Advanced Leadership Program NCO", date: "Oct 2026 - Present" },
+      { title: "Admin & Operations Team", date: "Nov 2024 - Present" },
       { title: "General Instructor", date: "Sep 2024 - Present" },
     ],
     awards: [
@@ -111,7 +113,7 @@ export const experienceData: ProjectDataProps[] = [
   {
     title: "Co-Founder - Operations and Logistics",
     description:
-      "Operations & Logistics Lead for the EX3 Case Competition, overseeing event coordination, logistics planning, and execution to ensure seamless operations.",
+      "Operations & Logistics Lead for the Explore3 Case Competition, overseeing event coordination, logistics planning, and execution to ensure seamless operations.",
     summary: "Explore3 Case Competition - Medicine, Law, and Finance",
     date: "May 2025 - Present",
     href: "explore3",
