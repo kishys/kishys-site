@@ -14,6 +14,7 @@ import { HiHome } from "react-icons/hi2";
 import { useTheme } from "@/components/theme-provider";
 import { CommandPaletteTrigger } from "@/components/command-palette";
 import Background from "./components/background";
+import StatusBadge from "./components/status-badge";
 import { projectData } from "@/data";
 
 const socialLinks = [
@@ -105,10 +106,7 @@ export default function Page() {
 
               {/* Header */}
               <div className="space-y-2">
-                <div className="flex items-center gap-3">
-                  <h1 className="text-3xl font-semibold">Projects</h1>
-                  <span className="text-xs px-2 py-0.5 bg-accent/20 text-accent rounded border border-accent/30">coming soon</span>
-                </div>
+                <h1 className="text-3xl font-semibold">Projects</h1>
                 <p className="text-muted-foreground">
                   View all projects on{" "}
                   <Link
@@ -124,7 +122,7 @@ export default function Page() {
               {/* Projects List */}
               <div className="space-y-4">
                 {projectData.map((project, index) => {
-                  const slug = project.title.toLowerCase().replaceAll(" ", "-");
+                  const slug = project.href || project.title.toLowerCase().replaceAll(" ", "-");
                   return (
                     <div
                       key={index}
@@ -137,9 +135,12 @@ export default function Page() {
                       <div className="p-4 rounded-lg border border-border/50 hover:border-accent/30 transition-all hover:bg-accent/5">
                         <div className="flex items-start justify-between gap-4">
                           <div className="space-y-1">
-                            <h3 className="font-medium group-hover:text-accent transition-colors">
-                              {project.title}
-                            </h3>
+                            <div className="flex items-center gap-2">
+                              <h3 className="font-medium group-hover:text-accent transition-colors">
+                                {project.title}
+                              </h3>
+                              <StatusBadge status={project.status} />
+                            </div>
                             <p className="text-sm text-muted-foreground">
                               {project.summary}
                             </p>
@@ -147,26 +148,32 @@ export default function Page() {
                           <div className="text-right">
                             <div className="text-xs text-muted-foreground whitespace-nowrap">{project.date}</div>
                             <div className="flex gap-2 justify-end mt-2">
-                              <a
-                                href={project.repo || '#'}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={(e) => { if (!project.repo) e.preventDefault(); e.stopPropagation(); }}
-                                aria-label={`${project.title} repo`}
-                                className="px-2 py-1 text-xs rounded-md border border-border/50 hover:border-accent hover:text-accent transition-colors flex items-center"
-                              >
-                                <FaGithub className="w-4 h-4" />
-                              </a>
-                              <a
-                                href={project.website || '#'}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={(e) => { if (!project.website) e.preventDefault(); e.stopPropagation(); }}
-                                aria-label={`${project.title} website`}
-                                className="px-2 py-1 text-xs rounded-md border border-border/50 hover:border-accent hover:text-accent transition-colors flex items-center"
-                              >
-                                <FiExternalLink className="w-4 h-4" />
-                              </a>
+                              {project.repo && (
+                                <a
+                                  href={project.repo}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  onClick={(e) => e.stopPropagation()}
+                                  onKeyDown={(e) => e.stopPropagation()}
+                                  aria-label={`${project.title} repo`}
+                                  className="px-2 py-1 text-xs rounded-md border border-border/50 hover:border-accent hover:text-accent transition-colors flex items-center"
+                                >
+                                  <FaGithub className="w-4 h-4" />
+                                </a>
+                              )}
+                              {project.website && (
+                                <a
+                                  href={project.website}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  onClick={(e) => e.stopPropagation()}
+                                  onKeyDown={(e) => e.stopPropagation()}
+                                  aria-label={`${project.title} website`}
+                                  className="px-2 py-1 text-xs rounded-md border border-border/50 hover:border-accent hover:text-accent transition-colors flex items-center"
+                                >
+                                  <FiExternalLink className="w-4 h-4" />
+                                </a>
+                              )}
                             </div>
                           </div>
                         </div>

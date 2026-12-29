@@ -1,82 +1,87 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
 import { CertificationDataProps } from "@/data";
-import { FiX } from "react-icons/fi";
+import { FiAward, FiX } from "react-icons/fi";
 
 interface CertificationCardProps {
   cert: CertificationDataProps;
 }
 
 export default function CertificationCard({ cert }: CertificationCardProps) {
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-
-  return (
+  const details = (
     <>
-      <button
-        onClick={() => setLightboxOpen(true)}
-        className="group block w-full text-left rounded-lg border border-border/50 overflow-hidden hover:border-accent/30 transition-all hover:bg-accent/5 focus:outline-none focus:ring-2 focus:ring-accent/40"
-      >
-        {/* Certificate Image */}
-        <div className="relative aspect-[4/3] w-full bg-muted/30">
+      {cert.certificateImage && (
+        <div className="relative aspect-[4/3] w-full border-b border-border/50 bg-muted/30">
           <Image
             src={cert.certificateImage}
-            alt={cert.title}
+            alt=""
             fill
-            className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            sizes="(max-width: 640px) 100vw, 280px"
+            className="object-contain"
           />
         </div>
-
-        {/* Info Area */}
-        <div className="relative p-4">
-          {/* Org logo in corner */}
-          <div className="absolute right-3 top-3 h-8 w-8 rounded-md overflow-hidden border border-border/30 bg-background">
-            <Image
-              src={cert.orgLogo}
-              alt={cert.organization}
-              fill
-              className="object-contain p-0.5"
-            />
-          </div>
-
-          <div className="pr-10 space-y-1">
-            <h3 className="font-medium text-sm group-hover:text-accent transition-colors">
-              {cert.title}
-            </h3>
-            <p className="text-xs text-muted-foreground">{cert.organization}</p>
-            <p className="text-xs text-muted-foreground/70">{cert.dateObtained}</p>
+      )}
+      <div className="flex items-start gap-3 p-4">
+        <div className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border/50 bg-accent/10 text-accent">
+          {cert.orgLogo ? (
+            <Image src={cert.orgLogo} alt="" fill sizes="36px" className="object-contain p-0.5" />
+          ) : (
+            <FiAward className="h-4 w-4" />
+          )}
+        </div>
+        <div className="min-w-0 space-y-1">
+          <h2 className="text-sm font-medium">{cert.title}</h2>
+          <p className="text-xs text-muted-foreground">{cert.organization}</p>
+          {cert.provider && (
+            <p className="text-xs text-muted-foreground">via {cert.provider}</p>
+          )}
+          <div className="pt-1 text-xs text-muted-foreground">
+            <p>
+              {cert.recertified ? "Recertified" : "Certified"} {cert.dateObtained}
+            </p>
+            {cert.validUntil && <p className="text-accent">Valid until {cert.validUntil}</p>}
           </div>
         </div>
-      </button>
+      </div>
+    </>
+  );
 
-      {/* Lightbox */}
-      {lightboxOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4"
-          onClick={() => setLightboxOpen(false)}
+  const cardClass =
+    "block h-full w-full overflow-hidden rounded-lg border border-border/50 text-left";
+
+  if (!cert.certificateImage) return <div className={cardClass}>{details}</div>;
+
+  return (
+    <Dialog.Root>
+      <Dialog.Trigger
+        className={`${cardClass} transition-all hover:border-accent/30 hover:bg-accent/5 focus:outline-none focus:ring-2 focus:ring-accent/40`}
+      >
+        {details}
+      </Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md" />
+        <Dialog.Content
+          aria-describedby={undefined}
+          className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 focus:outline-none"
         >
-          <button
-            onClick={() => setLightboxOpen(false)}
-            className="absolute right-4 top-4 z-50 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white hover:bg-black/70 transition-colors"
+          <Dialog.Title className="sr-only">{cert.title}</Dialog.Title>
+          <Image
+            src={cert.certificateImage}
+            alt={`${cert.title} certificate`}
+            width={1200}
+            height={900}
+            className="h-auto max-h-[90vh] w-auto max-w-[90vw] rounded-lg object-contain"
+          />
+          <Dialog.Close
             aria-label="Close"
+            className="absolute right-2 top-2 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/60 text-white transition-colors hover:bg-black/80"
           >
             <FiX className="h-5 w-5" />
-          </button>
-          <div
-            className="relative max-h-[90vh] max-w-[90vw] w-auto h-auto"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <Image
-              src={cert.certificateImage}
-              alt={cert.title}
-              width={1200}
-              height={900}
-              className="rounded-lg object-contain max-h-[90vh]"
-            />
-          </div>
-        </div>
-      )}
-    </>
+          </Dialog.Close>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }

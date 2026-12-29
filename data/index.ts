@@ -15,6 +15,10 @@ export type ProjectDataProps = {
   vcard?: string;
   positions?: PositionItem[];
   awards?: AwardItem[];
+  status?: "live" | "building"; // projects only
+  shortLabel?: string; // 3-4 word label shown before the title on the home page
+  image?: string; // project screenshot path
+  highlights?: string[]; // project feature bullets
 };
 
 // Experiences data - displayed in the first carousel
@@ -149,7 +153,48 @@ export const experienceData: ProjectDataProps[] = [
   },
 ];
 
-export const projectData: ProjectDataProps[] = [];
+export const projectData: ProjectDataProps[] = [
+  {
+    title: "Pomo",
+    shortLabel: "Full-screen Pomodoro timer",
+    summary: "A full-screen Pomodoro timer that runs entirely in the browser",
+    description:
+      "Pomo shows a live clock when it's idle and becomes a countdown once you start a session. There's no backend: sessions, settings, and progress are all saved in the browser with localStorage.",
+    highlights: [
+      "Seven colour themes",
+      "Ambient sound generated in the browser",
+      "A 0–100 momentum score",
+      "Session log with a 7-day chart and CSV export",
+    ],
+    date: "Aug 2026",
+    href: "pomo",
+    startDate: "2026-08-07",
+    status: "live",
+    image: "/images/projects/pomo.png",
+    website: "https://pomoexcel.vercel.app",
+    repo: "https://github.com/kishys/pomoexcel",
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Zustand"],
+  },
+  {
+    title: "EduGenie",
+    shortLabel: "AI homework tutor",
+    summary: "An AI tutor that turns homework problems into step-by-step walkthroughs",
+    description:
+      "EduGenie takes a homework problem, typed or uploaded as an image, and breaks it down into a walkthrough you can follow one step at a time.",
+    highlights: [
+      "Reads problems from uploaded images with OCR",
+      "Step-by-step walkthroughs with properly rendered math",
+      "A chat for follow-up questions",
+    ],
+    date: "Mar 2026 - Present",
+    href: "edugenie",
+    startDate: "2026-03-16",
+    endDate: "Present",
+    status: "building",
+    repo: "https://github.com/kishys/edugenie",
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Gemini API", "Tesseract.js", "Supabase", "KaTeX"],
+  },
+];
 
 export type PostDataProps = {
   title: string;
@@ -187,19 +232,46 @@ export const postsData: PostDataProps[] = [
 // Certifications data
 export type CertificationDataProps = {
   title: string;
-  organization: string;
-  orgLogo: string; // path to org logo image
-  certificateImage: string; // path to certificate image
-  dateObtained: string; // e.g. "January 2025"
+  organization: string; // who issues the certification
+  provider?: string; // where it was taken
+  dateObtained: string; // e.g. "Dec 18, 2026"
+  validUntil?: string;
+  recertified?: boolean;
+  orgLogo?: string; // path to org logo image
+  certificateImage?: string; // path to certificate image, opens in a popup
 };
 
 export const certificationsData: CertificationDataProps[] = [
   {
-    title: "CS50 - Introduction to Computer Science",
-    organization: "Harvard University",
-    orgLogo: "/images/certifications/org-logo.png",
-    certificateImage: "/images/certifications/cert-1.png",
-    dateObtained: "December 2024",
+    title: "Lifesaving Instructor",
+    organization: "Lifesaving Society",
+    provider: "Lifeguarding Academy",
+    dateObtained: "Dec 18, 2026",
+    validUntil: "Dec 17, 2028",
+    recertified: true,
+  },
+  {
+    title: "Swim Instructor",
+    organization: "Lifesaving Society",
+    provider: "Lifeguarding Academy",
+    dateObtained: "Dec 18, 2026",
+    validUntil: "Dec 17, 2028",
+    recertified: true,
+  },
+  {
+    title: "Intermediate First Aid and CPR C/AED",
+    organization: "Canadian Red Cross",
+    provider: "Toronto First Aid",
+    dateObtained: "Nov 29, 2026",
+    validUntil: "Nov 29, 2029",
+  },
+  {
+    title: "National Lifeguard - Pool",
+    organization: "Lifesaving Society",
+    provider: "City of Mississauga",
+    dateObtained: "Nov 14, 2026",
+    validUntil: "Nov 13, 2028",
+    recertified: true,
   },
 ];
 

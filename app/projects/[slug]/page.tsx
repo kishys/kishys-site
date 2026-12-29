@@ -1,6 +1,7 @@
 "use client";
 import FadeIn from "@/components/fade-in";
 import Template from "@/components/template";
+import StatusBadge from "../components/status-badge";
 import { projectData } from "@/data";
 import Image from "next/image";
 import Link from "next/link";
@@ -47,7 +48,7 @@ export default function Page(props: {
   }, []);
 
   const clean = (slug: string) => slug.toLowerCase().replaceAll(" ", "-");
-  const project = projectData.find((p) => clean(p.title) === params.slug);
+  const project = projectData.find((p) => (p.href || clean(p.title)) === params.slug);
 
   if (!project) {
     return (
@@ -57,8 +58,7 @@ export default function Page(props: {
     );
   }
 
-  const { title, description, tags, date, summary, href } = project;
-  const cleanTitle = clean(title);
+  const { title, description, tags, date, summary, status, image, highlights } = project;
 
   return (
     <>
@@ -123,42 +123,49 @@ export default function Page(props: {
               <div className="space-y-2">
                 <div className="flex items-center gap-3">
                   <h1 className="text-2xl font-semibold">{title}</h1>
+                  <StatusBadge status={status} />
                 </div>
                 <p className="text-sm text-accent">{date}</p>
               </div>
 
               {/* Image */}
-              <div className="relative aspect-video w-full rounded-lg overflow-hidden border border-border/50">
-                <Image
-                  src={`/images/projects/${cleanTitle}.png`}
-                  alt={title}
-                  fill
-                  className="object-cover"
-                />
-              </div>
+              {image && (
+                <div className="relative aspect-video w-full rounded-lg overflow-hidden border border-border/50">
+                  <Image
+                    src={image}
+                    alt={`${title} screenshot`}
+                    fill
+                    sizes="(max-width: 640px) 100vw, 576px"
+                    className="object-cover"
+                    priority
+                  />
+                </div>
+              )}
 
-              {/* Centered Repo/Website icons like experiences */}
-              <div className="flex gap-3 justify-center mt-3">
-                <a
-                  href={project.repo || `https://github.com/kishys/${cleanTitle}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => { if (!project.repo) { /* allow default to github based on cleanTitle */ } }}
-                  aria-label="Repo"
-                  className="px-3 py-1.5 rounded-md border border-border/50 hover:border-accent hover:text-accent transition-colors flex items-center"
-                >
-                  <FaGithub className="w-5 h-5" />
-                </a>
-                <a
-                  href={project.website || '#'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => { if (!project.website) e.preventDefault(); }}
-                  aria-label="Website"
-                  className="px-3 py-1.5 rounded-md border border-border/50 hover:border-accent hover:text-accent transition-colors flex items-center"
-                >
-                  <FiExternalLink className="w-5 h-5" />
-                </a>
+              {/* Links */}
+              <div className="flex justify-center gap-3">
+                {project.website && (
+                  <a
+                    href={project.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Visit site"
+                    className="flex items-center rounded-md border border-border/50 px-3 py-1.5 transition-colors hover:border-accent hover:text-accent"
+                  >
+                    <FiExternalLink className="h-5 w-5" />
+                  </a>
+                )}
+                {project.repo && (
+                  <a
+                    href={project.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View code"
+                    className="flex items-center rounded-md border border-border/50 px-3 py-1.5 transition-colors hover:border-accent hover:text-accent"
+                  >
+                    <FaGithub className="h-5 w-5" />
+                  </a>
+                )}
               </div>
 
               {/* Tags */}
@@ -175,8 +182,15 @@ export default function Page(props: {
 
               {/* Description */}
               <div className="space-y-4 text-base text-muted-foreground leading-relaxed">
-                <p>{summary}</p>
+                <p className="text-foreground">{summary}</p>
                 <p>{description}</p>
+                {highlights && (
+                  <ul className="list-disc space-y-1 pl-5 marker:text-accent">
+                    {highlights.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
 
               {/* Footer - Location & Time centered */}

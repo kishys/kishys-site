@@ -54,6 +54,11 @@ export function GlobalShortcutsProvider({ children }: { children: React.ReactNod
             slashPressed.current = false;
             router.push("/writing");
             break;
+          case "C":
+            e.preventDefault();
+            slashPressed.current = false;
+            router.push("/certifications");
+            break;
           case "G":
             e.preventDefault();
             slashPressed.current = false;

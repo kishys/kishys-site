@@ -131,6 +131,13 @@ export default function Page() {
                     className="text-foreground underline decoration-accent/50 hover:text-accent transition-colors"
                   >
                     LinkedIn
+                  </Link>{" "}
+                  or see my{" "}
+                  <Link
+                    href="/certifications"
+                    className="text-foreground underline decoration-accent/50 hover:text-accent transition-colors"
+                  >
+                    certifications
                   </Link>
                 </p>
               </div>

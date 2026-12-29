@@ -5,6 +5,7 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { 
+  FiAward,
   FiHome, 
   FiBriefcase, 
   FiFolder, 
@@ -29,6 +30,7 @@ interface CommandPaletteProps {
 type CommandItem = {
   icon: React.ReactNode;
   label: string;
+  badge?: string;
   shortcut?: string;
   action: () => void;
 };
@@ -86,7 +88,16 @@ export default function CommandPalette({ open, onOpenChange }: CommandPalettePro
             onOpenChange(false);
           },
         },
-
+        {
+          icon: <FiAward className="h-4 w-4" />,
+          label: "Go to Certifications",
+          badge: "In building",
+          shortcut: "C",
+          action: () => {
+            router.push("/certifications");
+            onOpenChange(false);
+          },
+        },
       ],
     },
     {
@@ -302,6 +313,11 @@ export default function CommandPalette({ open, onOpenChange }: CommandPalettePro
                             {item.icon}
                           </span>
                           <span>{item.label}</span>
+                          {item.badge && (
+                            <span className="whitespace-nowrap rounded border border-accent/30 bg-accent/20 px-2 py-0.5 text-[10px] leading-none text-accent">
+                              {item.badge}
+                            </span>
+                          )}
                         </div>
                         {item.shortcut && (
                           <div className="flex items-center gap-1.5 text-[10px]">

@@ -15,6 +15,8 @@ import {
 import { useTheme } from "@/components/theme-provider";
 import { CommandPaletteTrigger } from "@/components/command-palette";
 import { openAndDownload } from "@/lib/utils";
+import StatusBadge from "@/app/projects/components/status-badge";
+import { projectData } from "@/data";
 import NavButtons from "./nav-buttons";
 
 const techIcons = [
@@ -238,13 +240,27 @@ export default function Hero() {
                 </div>
               </div>
             </div>
-            <div className="ml-4">
-
-
-
-
-              <span className="text-xs px-2 py-0.5 bg-accent/20 text-accent rounded border border-accent/30">coming soon</span>
-
+            <div className="ml-4 space-y-1 text-muted-foreground">
+              {projectData.map((project) => (
+                <div
+                  key={project.title}
+                  className="flex items-center gap-1 flex-nowrap max-[464px]:items-start max-[464px]:text-left max-[408px]:flex-col max-[408px]:items-center max-[408px]:text-center"
+                >
+                  <div className="flex items-center gap-2 whitespace-nowrap max-[408px]:whitespace-normal">
+                    <span className="text-sm">└</span>
+                    {project.shortLabel && <span>{project.shortLabel}:</span>}
+                  </div>
+                  <div className="flex items-center gap-2 whitespace-nowrap max-[408px]:whitespace-normal">
+                    <Link
+                      href={`/projects/${project.href}`}
+                      className="font-medium text-foreground underline decoration-accent/50 hover:text-accent transition-colors whitespace-nowrap max-[408px]:whitespace-normal"
+                    >
+                      {project.title}
+                    </Link>
+                    <StatusBadge status={project.status} />
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>

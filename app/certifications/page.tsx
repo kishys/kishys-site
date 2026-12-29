@@ -106,7 +106,7 @@ export default function CertificationsPage() {
               <div>
                 <h1 className="text-2xl font-bold mb-1">Certifications</h1>
                 <p className="text-sm text-muted-foreground">
-                  Professional certifications and qualifications.
+                  Current lifeguarding, instructing, and first aid certifications.
                 </p>
               </div>
 
