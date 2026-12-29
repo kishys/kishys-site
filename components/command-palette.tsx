@@ -80,21 +80,21 @@ export default function CommandPalette({ open, onOpenChange }: CommandPalettePro
           },
         },
         {
-          icon: <FiPenTool className="h-4 w-4" />,
-          label: "Go to Writing",
-          shortcut: "W",
-          action: () => {
-            router.push("/writing");
-            onOpenChange(false);
-          },
-        },
-        {
           icon: <FiAward className="h-4 w-4" />,
           label: "Go to Certifications",
           badge: "In building",
           shortcut: "C",
           action: () => {
             router.push("/certifications");
+            onOpenChange(false);
+          },
+        },
+        {
+          icon: <FiPenTool className="h-4 w-4" />,
+          label: "Go to Writing",
+          shortcut: "W",
+          action: () => {
+            router.push("/writing");
             onOpenChange(false);
           },
         },
